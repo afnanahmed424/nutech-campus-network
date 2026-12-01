@@ -4,6 +4,10 @@ Cisco Packet Tracer practice project for a complete NUTECH campus network.
 
 This is a practice project for Computer Networks revision. It is not presented as my original semester project.
 
+## Topology
+
+![NUTECH campus network topology](topology.png)
+
 ## Files
 
 - `NUTECH_NETWORK_PLAN.md` - full campus networking plan.
