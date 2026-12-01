@@ -1,0 +1,54 @@
+enable
+configure terminal
+hostname ACC-SECURITY
+no ip domain-lookup
+service password-encryption
+enable secret class123
+username admin privilege 15 secret class123
+ip domain-name nutech.local
+crypto key generate rsa modulus 1024
+line console 0
+ password cisco
+ login
+line vty 0 4
+ login local
+ transport input ssh
+
+spanning-tree mode rapid-pvst
+vlan 99
+ name MGMT
+vlan 100
+ name CCTV
+
+ip dhcp snooping
+ip dhcp snooping vlan 100,99
+interface GigabitEthernet0/23
+ description UPLINK_TO_CORE
+ switchport mode trunk
+ switchport trunk native vlan 99
+ switchport trunk allowed vlan 100,99
+ switchport nonegotiate
+ ip dhcp snooping trust
+ no shutdown
+interface GigabitEthernet0/24
+ description UPLINK_TO_CORE
+ switchport mode trunk
+ switchport trunk native vlan 99
+ switchport trunk allowed vlan 100,99
+ switchport nonegotiate
+ ip dhcp snooping trust
+ no shutdown
+interface range FastEthernet0/1-20
+ switchport mode access
+ switchport access vlan 100
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+ switchport port-security
+ switchport port-security maximum 2
+ switchport port-security violation restrict
+ ip dhcp snooping limit rate 15
+ no shutdown
+interface range FastEthernet0/21-22
+ shutdown
+end
+write memory

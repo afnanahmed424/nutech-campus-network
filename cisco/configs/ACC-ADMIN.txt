@@ -1,0 +1,102 @@
+enable
+configure terminal
+hostname ACC-ADMIN
+no ip domain-lookup
+service password-encryption
+enable secret class123
+username admin privilege 15 secret class123
+ip domain-name nutech.local
+crypto key generate rsa modulus 1024
+line console 0
+ password cisco
+ login
+line vty 0 4
+ login local
+ transport input ssh
+
+spanning-tree mode rapid-pvst
+vlan 99
+ name MGMT
+vlan 10
+ name ADMIN
+vlan 20
+ name NUSIT_FACULTY
+vlan 21
+ name NUSET_FACULTY
+vlan 110
+ name VOICE
+vlan 120
+ name PRINTERS_IOT
+
+ip dhcp snooping
+ip dhcp snooping vlan 10,20,21,110,120,99
+interface GigabitEthernet0/23
+ description UPLINK_TO_CORE
+ switchport mode trunk
+ switchport trunk native vlan 99
+ switchport trunk allowed vlan 10,20,21,110,120,99
+ switchport nonegotiate
+ ip dhcp snooping trust
+ no shutdown
+interface GigabitEthernet0/24
+ description UPLINK_TO_CORE
+ switchport mode trunk
+ switchport trunk native vlan 99
+ switchport trunk allowed vlan 10,20,21,110,120,99
+ switchport nonegotiate
+ ip dhcp snooping trust
+ no shutdown
+interface range FastEthernet0/1-8
+ switchport mode access
+ switchport access vlan 10
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+ switchport port-security
+ switchport port-security maximum 2
+ switchport port-security violation restrict
+ ip dhcp snooping limit rate 15
+ no shutdown
+interface range FastEthernet0/9-12
+ switchport mode access
+ switchport access vlan 20
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+ switchport port-security
+ switchport port-security maximum 2
+ switchport port-security violation restrict
+ ip dhcp snooping limit rate 15
+ no shutdown
+interface range FastEthernet0/13-16
+ switchport mode access
+ switchport access vlan 21
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+ switchport port-security
+ switchport port-security maximum 2
+ switchport port-security violation restrict
+ ip dhcp snooping limit rate 15
+ no shutdown
+interface range FastEthernet0/17-18
+ switchport mode access
+ switchport access vlan 110
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+ switchport port-security
+ switchport port-security maximum 2
+ switchport port-security violation restrict
+ ip dhcp snooping limit rate 15
+ no shutdown
+interface range FastEthernet0/19-20
+ switchport mode access
+ switchport access vlan 120
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+ switchport port-security
+ switchport port-security maximum 2
+ switchport port-security violation restrict
+ ip dhcp snooping limit rate 15
+ no shutdown
+interface range FastEthernet0/21-22
+ shutdown
+end
+write memory
